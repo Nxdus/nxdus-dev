@@ -5,34 +5,41 @@ export type Demo = {
   /** ISO date, e.g. "2026-11-27". The feed is sorted newest first. */
   date: string;
   category: "Web" | "App";
-  /** Object key in the media bucket, e.g. "lomra-storyboard.mp4". */
+  /** File name in public/demos, e.g. "lomra-storyboard-v1.mp4". */
   video: string;
-  /** Optional poster image key in the same bucket. */
+  /** Optional poster image in public/demos. */
   poster?: string;
   /** Width / height. Defaults to 16 / 9. */
   ratio?: number;
   links?: { label: string; href: string }[];
 };
 
-// Public base URL of the SeaweedFS "demos" bucket. It is read at build time
-// because /demos is prerendered.
-const MEDIA_URL = (process.env.MEDIA_URL ?? "https://media.nxdus.com/demos").replace(/\/$/, "");
+export const mediaUrl = (file: string) => `/demos/${file}`;
 
-export const mediaUrl = (key: string) => `${MEDIA_URL}/${key}`;
-
-// Add clips here after uploading them with scripts/upload-demo.sh. Example:
+// Put the clip and poster in public/demos, then add an entry here. Example:
 // {
 //   slug: "lomra-storyboard",
 //   title: "Storyboard to clip in Lomra",
 //   description: "Pick shots from a reference set and render one clip per shot.",
 //   date: "2026-11-20",
 //   category: "Web",
-//   video: "lomra-storyboard.mp4",
-//   poster: "lomra-storyboard.jpg",
+//   video: "lomra-storyboard-v1.mp4",
+//   poster: "lomra-storyboard-v1.jpg",
 //   links: [{ label: "Lomra", href: "/work/lomra" }],
 // },
-// Uploaded files are cached for a year, so bump the -vN suffix when replacing one.
+// Files are cached for a year (next.config.ts), so bump the -vN suffix when replacing one.
 const demos: Demo[] = [
+  {
+    slug: "slipio-review",
+    title: "Slipio: slips to Google Sheets",
+    description: "Upload transfer slips, review the fields OCR pulled out, and save the rows to a Google Sheet.",
+    date: "2026-11-29",
+    category: "Web",
+    video: "slipio-review-v1.mp4",
+    poster: "slipio-review-v1.jpg",
+    ratio: 16 / 10,
+    links: [{ label: "Slipio", href: "/work/slipio" }],
+  },
   {
     slug: "amory-storefront",
     title: "Amory storefront: cart and coupons",

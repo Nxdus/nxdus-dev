@@ -17,7 +17,7 @@ import { experience, site } from "@/content/site";
 import { works } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: `${site.name} · Full-Stack Developer`,
+  title: "Nxdus",
 };
 
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
