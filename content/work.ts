@@ -23,10 +23,7 @@ export const works: Work[] = [
     description: "Programming contests with automated grading",
     year: "2026",
     stack: ["Next.js", "Prisma", "PostgreSQL", "Judge0", "Better Auth"],
-    links: [
-      { label: "Open ACS Grader", href: "https://acs.nxdus.space" },
-      { label: "GitHub", href: "https://github.com/Nxdus/acs-grader" },
-    ],
+    links: [{ label: "GitHub", href: "https://github.com/Nxdus/acs-grader" }],
   },
   {
     slug: "amory",
