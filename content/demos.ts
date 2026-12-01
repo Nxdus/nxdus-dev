@@ -16,19 +16,20 @@ export type Demo = {
 
 export const mediaUrl = (file: string) => `/demos/${file}`;
 
-// Put the clip and poster in public/demos, then add an entry here. Example:
-// {
-//   slug: "lomra-storyboard",
-//   title: "Storyboard to clip in Lomra",
-//   description: "Pick shots from a reference set and render one clip per shot.",
-//   date: "2026-11-20",
-//   category: "Web",
-//   video: "lomra-storyboard-v1.mp4",
-//   poster: "lomra-storyboard-v1.jpg",
-//   links: [{ label: "Lomra", href: "/work/lomra" }],
-// },
+// Put the clip and poster in public/demos, then add an entry here.
 // Files are cached for a year (next.config.ts), so bump the -vN suffix when replacing one.
 const demos: Demo[] = [
+  {
+    slug: "lomra-storyboard",
+    title: "Lomra: from canvas to storyboard",
+    description: "Select reference images on the canvas, draft a three-shot storyboard, and edit shot descriptions and durations.",
+    date: "2026-12-01",
+    category: "App",
+    video: "lomra-storyboard-v1.mp4",
+    poster: "lomra-storyboard-v1.jpg",
+    ratio: 16 / 10,
+    links: [{ label: "Lomra", href: "/work/lomra" }],
+  },
   {
     slug: "slipio-review",
     title: "Slipio: slips to Google Sheets",
